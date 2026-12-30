@@ -10,7 +10,7 @@ import { language, t } from '../../../shared/i18n'
 import { agendaNoteAction } from '../../../shared/agendaNote'
 import { pickNext } from '../../../shared/comingUp'
 import { daysAgo, timeOf, useDay } from '../dates'
-import { eventPhase, shiftDay, stepAgendaDay, weekDates } from '../agenda'
+import { eventPhase, followToday, restoredAgendaDay, shiftDay, stepAgendaDay, weekDates } from '../agenda'
 import { useJoinWindow } from '../useJoinWindow'
 import { useAgendaCard } from '../useAgendaCard'
 import { motion, scrollBehavior, usePopoverPresence } from '../motion'
@@ -24,7 +24,8 @@ type Actions = {
 type Day = { at: number; status: CalendarStatus; events: AgendaEvent[]; unavailable?: string[] }
 
 type Inspection = { at: number; id: string; pointer: boolean }
-let lastView: { selected: number; week: number } | undefined
+// Ole: with the day it was saved on, so a view from an earlier day opens on today (#285)
+let lastView: { selected: number; week: number; today: number } | undefined
 let lastDay: Day | undefined
 /** Ole: tomorrow below today, kept like lastDay so a remount shows it at once */
 let lastNext: Day | undefined
@@ -33,8 +34,16 @@ let watchingCalendars = false
 export function Agenda({ revision, recording, onStart, onOpen, jumpTo }: Actions & { revision: number; jumpTo?: { at: number } }) {
   const today = useDay()
   const me = useMyName()
-  const [selected, setSelected] = useState(() => jumpTo ? shiftDay(jumpTo.at, 0) : lastView?.selected ?? shiftDay(Date.now(), 0))
-  const [weekAnchor, setWeekAnchor] = useState(() => jumpTo ? selected : lastView?.week ?? selected)
+  const [selected, setSelected] = useState(() => jumpTo ? shiftDay(jumpTo.at, 0) : restoredAgendaDay(lastView, shiftDay(Date.now(), 0)))
+  const [weekAnchor, setWeekAnchor] = useState(() => jumpTo ? selected : lastView && lastView.selected === selected ? lastView.week : selected)
+  // Ole: today as the agenda last saw it; when the date changes, a view on the old today moves on to the new one (#285)
+  const seenToday = useRef(shiftDay(Date.now(), 0))
+  useEffect(() => {
+    const now = shiftDay(Date.now(), 0), before = seenToday.current
+    if (now === before) return
+    seenToday.current = now
+    setSelected(s => { const next = followToday(s, before, now); if (next !== s) setWeekAnchor(next); return next })
+  }, [today])
   const [loaded, setLoaded] = useState(() => lastDay?.at === selected ? lastDay : undefined)
   const [inspected, setInspected] = useState<Inspection>()
   const opener = useRef<HTMLButtonElement | null>(null)
@@ -110,7 +119,7 @@ export function Agenda({ revision, recording, onStart, onOpen, jumpTo }: Actions
   const scrollKey = `agenda/${selected}`
   const scroll = useScrollMemory<HTMLDivElement>(scrollKey, !!calendar)
   const narrowScroll = useScrollMemory<HTMLElement>(scrollKey + '/narrow', !!calendar)
-  useEffect(() => { lastView = { selected, week: weekAnchor } }, [selected, weekAnchor])
+  useEffect(() => { lastView = { selected, week: weekAnchor, today: seenToday.current } }, [selected, weekAnchor])
   const unavailable = calendar?.unavailable?.length ? calendar.unavailable : calendar?.status === 'error' ? [t('Calendar')] : []
   const failedCalendar = unavailable.length ? t("Can't read {calendar}", { calendar: new Intl.ListFormat(language()).format(unavailable) }) : undefined
   const events = calendar?.events ?? []

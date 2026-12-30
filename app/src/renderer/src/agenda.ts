@@ -30,3 +30,15 @@ export function recordingChoices(events: AgendaEvent[], now: number): AgendaEven
   return events.filter(event => !event.allDay && (eventPhase(event, now) === 'live' || eventPhase(event, now) === 'upcoming' && event.start - now <= 15 * 60_000))
     .sort((a, b) => Number(eventPhase(b, now) === 'live') - Number(eventPhase(a, now) === 'live') || a.start - b.start)
 }
+
+/** Ole: the day the agenda opens on (#285). A view saved on an earlier day opens on today instead, so a calendar left
+ * open for days never comes back on a past date; a view saved today keeps the day the person picked. */
+export function restoredAgendaDay(last: { selected: number; today: number } | undefined, todayAt: number): number {
+  return last && last.today === todayAt ? last.selected : todayAt
+}
+
+/** Ole: where the agenda goes when the date changes while it is open (#285): from the old today on to the new one;
+ * a day the person picked by hand stays. */
+export function followToday(selected: number, previousToday: number, todayAt: number): number {
+  return selected === previousToday ? todayAt : selected
+}
