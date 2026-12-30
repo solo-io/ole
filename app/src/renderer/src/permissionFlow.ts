@@ -58,8 +58,24 @@ export function usePermissionFlow(kind: PermissionKind, initial: Access | undefi
     } catch { setPhase('failed') }
   }, [kind, status, done, openSettings])
 
+  /**
+   * Ole: ask again after "Reset Ole's permission" cleared it (ole/staleGrant.tsx): the Mac's prompt, or for Accessibility
+   * its pane again (which registers this copy afresh). On: back, as after a trip to System Settings.
+   */
+  const reask = useCallback(async () => {
+    setStatus('unknown')
+    if (kind === 'accessibility') return openSettings()
+    setPhase('asking')
+    try {
+      const st = await window.yogurt.permissions.request(kind)
+      setStatus(st)
+      if (on(st)) { setPhase('back'); return }
+      await openSettings()
+    } catch { setPhase('failed') }
+  }, [kind, openSettings])
+
   /** stop waiting (the guide was closed); focus still notices it later */
   const stop = useCallback(() => setPhase('idle'), [])
 
-  return { status, phase, allow, openSettings, recheck, stop }
+  return { status, phase, allow, openSettings, recheck, stop, reask }
 }

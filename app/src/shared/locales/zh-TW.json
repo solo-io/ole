@@ -1032,5 +1032,10 @@
   "During the call": "通話期間",
   "Get preview builds": "取得預覽版",
   "Preview builds are for testing. They may have bugs, and going back to a released version needs a reinstall. Export a backup first.": "預覽版用於測試，可能有錯誤，要回到正式版本需重新安裝。請先匯出備份。",
-  "Running preview build {version}": "正在執行預覽版 {version}"
+  "Running preview build {version}": "正在執行預覽版 {version}",
+  "If access is on in the list but this stays open, macOS may still list an older Yogurt.": "如果列表中的權限已開啟但此視窗仍未關閉，macOS 可能仍列出舊版 Yogurt。",
+  "Reset Yogurt's permission": "重置 Yogurt 的權限",
+  "Couldn't reset it. In the list, select Yogurt, click −, then click + and add Yogurt from Applications, and turn it on.": "無法重置。在列表中選取 Yogurt，按一下 −，然後按一下 + 從「應用程式」加入 Yogurt，並將其開啟。",
+  "Or in Terminal:": "或在「終端機」中：",
+  "Yogurt is now signed by its developer, so macOS needs your permission again for Accessibility, the microphone and screen recording.": "Yogurt 現在由其開發者簽署，因此 macOS 需要你再次授予輔助使用、麥克風和螢幕錄製權限。"
 }

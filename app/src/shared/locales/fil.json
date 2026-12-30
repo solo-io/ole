@@ -1080,5 +1080,10 @@
   "During the call": "Habang tumatawag",
   "Get preview builds": "Kunin ang mga preview build",
   "Preview builds are for testing. They may have bugs, and going back to a released version needs a reinstall. Export a backup first.": "Ang mga preview build ay para sa pagsubok. Maaaring may mga bug ang mga ito, at kailangang mag-install muli para bumalik sa isang inilabas na bersyon. Mag-export muna ng backup.",
-  "Running preview build {version}": "Tumatakbo ang preview build {version}"
+  "Running preview build {version}": "Tumatakbo ang preview build {version}",
+  "If access is on in the list but this stays open, macOS may still list an older Yogurt.": "Kung naka-on ang access sa listahan pero nananatiling bukas ito, baka may lumang Yogurt pa ring nakalista ang macOS.",
+  "Reset Yogurt's permission": "I-reset ang pahintulot ng Yogurt",
+  "Couldn't reset it. In the list, select Yogurt, click −, then click + and add Yogurt from Applications, and turn it on.": "Hindi ito na-reset. Sa listahan, piliin ang Yogurt, i-click ang −, pagkatapos i-click ang + at idagdag ang Yogurt mula sa Applications, at i-on ito.",
+  "Or in Terminal:": "O sa Terminal:",
+  "Yogurt is now signed by its developer, so macOS needs your permission again for Accessibility, the microphone and screen recording.": "Naka-sign na ang Yogurt ng developer nito, kaya kailangan ulit ng macOS ang pahintulot mo para sa Accessibility, mikropono at pag-record ng screen."
 }

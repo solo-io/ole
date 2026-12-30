@@ -1032,5 +1032,10 @@
   "During the call": "ระหว่างการโทร",
   "Get preview builds": "รับบิลด์ตัวอย่าง",
   "Preview builds are for testing. They may have bugs, and going back to a released version needs a reinstall. Export a backup first.": "บิลด์ตัวอย่างมีไว้สำหรับการทดสอบ อาจมีข้อบกพร่อง และการกลับไปใช้เวอร์ชันที่เผยแพร่แล้วต้องติดตั้งใหม่ ส่งออกข้อมูลสำรองก่อน",
-  "Running preview build {version}": "กำลังใช้บิลด์ตัวอย่าง {version}"
+  "Running preview build {version}": "กำลังใช้บิลด์ตัวอย่าง {version}",
+  "If access is on in the list but this stays open, macOS may still list an older Yogurt.": "หากในรายการเปิดการเข้าถึงไว้แล้วแต่หน้านี้ยังเปิดค้างอยู่ macOS อาจยังแสดง Yogurt เวอร์ชันเก่าอยู่",
+  "Reset Yogurt's permission": "รีเซ็ตสิทธิ์ของ Yogurt",
+  "Couldn't reset it. In the list, select Yogurt, click −, then click + and add Yogurt from Applications, and turn it on.": "รีเซ็ตไม่ได้ ในรายการ ให้เลือก Yogurt คลิก − จากนั้นคลิก + แล้วเพิ่ม Yogurt จากแอปพลิเคชัน และเปิดใช้งาน",
+  "Or in Terminal:": "หรือใน Terminal:",
+  "Yogurt is now signed by its developer, so macOS needs your permission again for Accessibility, the microphone and screen recording.": "ตอนนี้ Yogurt ลงนามโดยผู้พัฒนาแล้ว macOS จึงต้องขอสิทธิ์จากคุณอีกครั้งสำหรับการช่วยการเข้าถึง ไมโครโฟน และการบันทึกหน้าจอ"
 }

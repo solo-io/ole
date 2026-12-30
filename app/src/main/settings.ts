@@ -153,6 +153,11 @@ export type Settings = { theme?: 'light' | 'dark'; language?: string; /** what t
   oleGoogleReconnect?: boolean
   /** Ole (#200): the account the calendar was connected with, as Google names the primary calendar */
   oleGoogleAccount?: string
+  /** Ole: the signer this copy ran under at its last start (`team:<id>` or `local`, ole/core/signerChange.ts), and the version it was read for */
+  oleSigner?: string
+  oleSignerVersion?: string
+  /** Ole: macOS permissions were cleared after a signer change; Finish setup says why once */
+  oleSignerNotice?: boolean
   /** when the updater last fetched latest*.yml (ms): checks happen about once a day (updates.ts) */
   lastUpdateCheck?: number }
 

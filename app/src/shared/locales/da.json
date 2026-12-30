@@ -1089,5 +1089,10 @@
   "During the call": "Under opkaldet",
   "Get preview builds": "Få forhåndsversioner",
   "Preview builds are for testing. They may have bugs, and going back to a released version needs a reinstall. Export a backup first.": "Forhåndsversioner er til test. De kan have fejl, og for at gå tilbage til en udgivet version skal du geninstallere. Eksportér en sikkerhedskopi først.",
-  "Running preview build {version}": "Kører forhåndsversion {version}"
+  "Running preview build {version}": "Kører forhåndsversion {version}",
+  "If access is on in the list but this stays open, macOS may still list an older Yogurt.": "Hvis adgang er slået til på listen, men dette bliver ved med at være åbent, viser macOS måske stadig en ældre Yogurt.",
+  "Reset Yogurt's permission": "Nulstil tilladelsen til Yogurt",
+  "Couldn't reset it. In the list, select Yogurt, click −, then click + and add Yogurt from Applications, and turn it on.": "Det kunne ikke nulstilles. Vælg Yogurt på listen, klik på −, klik derefter på +, tilføj Yogurt fra Programmer, og slå den til.",
+  "Or in Terminal:": "Eller i Terminal:",
+  "Yogurt is now signed by its developer, so macOS needs your permission again for Accessibility, the microphone and screen recording.": "Yogurt er nu signeret af udvikleren, så macOS skal have din tilladelse igen til tilgængelighed, mikrofonen og skærmoptagelse."
 }

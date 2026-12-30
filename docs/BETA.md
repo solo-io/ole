@@ -35,6 +35,7 @@
 4. **Keychain prompt:** if macOS asks about **"Ole Safe Storage"**, choose **Always Allow**. That keychain entry holds the key to your encrypted data.
 5. **Updates install themselves** after that. Each release is signed so your copy accepts it, so new versions download in the background and install when you quit.
    - **Keychain prompt after an update:** macOS may ask about **"Ole Safe Storage"** again. Enter your login password and choose **Always Allow**. Once releases are signed with an Apple Developer ID, it asks one last time, then stops.
+   - **Permissions again after the signed update (0.1.9):** macOS ties Accessibility, Microphone and Screen Recording to the app's signature, so the first Developer ID build clears ¡ole!'s old entries once at start and asks again: turn each one back on when ¡ole! asks. If one shows as on but ¡ole! still waits, open **Still not working?** in its dialog and click **Reset ¡ole!'s permission**. If that fails, remove ¡ole! from the list with **−**, add it again with **+** from Applications, and turn it on (or run `tccutil reset Accessibility net.cjett.ole` in Terminal, with `Microphone`, `AudioCapture` or `Calendar` for the others).
    - **Restart sooner:** Settings › Updates › **Restart ¡ole!**, or **Check for updates** in the menu bar menu.
    - **Preview builds:** Settings › Updates › **Get preview builds** installs release candidates too. They may have bugs and going back needs a reinstall, so export a backup first. Turning it off keeps the preview until the next release replaces it.
 
@@ -212,6 +213,7 @@ Ole has a built-in MCP server, so AI apps on your Mac (Claude Code, Claude Deskt
 
 - **Mac only** for the beta. Windows and Linux builds exist but encrypted recording is untested with a real mic.
 - **Not notarized:** the Open Anyway step is needed once per install.
+- **Permissions after the signed update:** after updating to the Developer ID build (0.1.9), re-grant Accessibility, Microphone and Screen Recording once. If one shows as on but doesn't work, remove ¡ole! from that list and add it again (Install, step 5).
 - **Google sign-in is unverified:** the warning screen stays, and the app is capped at 100 Google users until Google verifies it.
 - **Live cards are being tuned:** expect some misses and some noise. Helpful and Not helpful feedback on cards helps.
 

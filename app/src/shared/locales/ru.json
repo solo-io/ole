@@ -1127,5 +1127,10 @@
   "During the call": "Во время звонка",
   "Get preview builds": "Получать предварительные версии",
   "Preview builds are for testing. They may have bugs, and going back to a released version needs a reinstall. Export a backup first.": "Предварительные версии предназначены для тестирования. В них могут быть ошибки, а вернуться к выпущенной версии можно только переустановкой. Сначала экспортируйте резервную копию.",
-  "Running preview build {version}": "Работает предварительная версия {version}"
+  "Running preview build {version}": "Работает предварительная версия {version}",
+  "If access is on in the list but this stays open, macOS may still list an older Yogurt.": "Если в списке доступ включён, но это окно не закрывается, macOS, возможно, всё ещё показывает старую версию Yogurt.",
+  "Reset Yogurt's permission": "Сбросить разрешение Yogurt",
+  "Couldn't reset it. In the list, select Yogurt, click −, then click + and add Yogurt from Applications, and turn it on.": "Сбросить не удалось. Выберите Yogurt в списке, нажмите −, затем нажмите +, добавьте Yogurt из папки «Программы» и включите его.",
+  "Or in Terminal:": "Или в Терминале:",
+  "Yogurt is now signed by its developer, so macOS needs your permission again for Accessibility, the microphone and screen recording.": "Теперь Yogurt подписан своим разработчиком, поэтому macOS снова нужно ваше разрешение для универсального доступа, микрофона и записи экрана."
 }

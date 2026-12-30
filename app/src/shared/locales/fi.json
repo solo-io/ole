@@ -1095,5 +1095,10 @@
   "During the call": "Puhelun aikana",
   "Get preview builds": "Hae esiversiot",
   "Preview builds are for testing. They may have bugs, and going back to a released version needs a reinstall. Export a backup first.": "Esiversiot ovat testausta varten. Niissä voi olla virheitä, ja julkaistuun versioon palaaminen vaatii uudelleenasennuksen. Vie ensin varmuuskopio.",
-  "Running preview build {version}": "Käytössä esiversio {version}"
+  "Running preview build {version}": "Käytössä esiversio {version}",
+  "If access is on in the list but this stays open, macOS may still list an older Yogurt.": "Jos käyttöoikeus on luettelossa päällä mutta tämä pysyy auki, macOS saattaa yhä näyttää vanhemman Yogurt-version.",
+  "Reset Yogurt's permission": "Nollaa Yogurt-sovelluksen lupa",
+  "Couldn't reset it. In the list, select Yogurt, click −, then click + and add Yogurt from Applications, and turn it on.": "Nollaus ei onnistunut. Valitse luettelosta Yogurt, klikkaa −, klikkaa sitten + ja lisää Yogurt Ohjelmat-kansiosta ja laita se päälle.",
+  "Or in Terminal:": "Tai Päätteessä:",
+  "Yogurt is now signed by its developer, so macOS needs your permission again for Accessibility, the microphone and screen recording.": "Yogurt on nyt kehittäjänsä allekirjoittama, joten macOS tarvitsee lupasi uudelleen käyttöapuun, mikrofoniin ja näytön tallennukseen."
 }

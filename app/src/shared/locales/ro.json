@@ -1108,5 +1108,10 @@
   "During the call": "În timpul apelului",
   "Get preview builds": "Primește versiuni de previzualizare",
   "Preview builds are for testing. They may have bugs, and going back to a released version needs a reinstall. Export a backup first.": "Versiunile de previzualizare sunt pentru testare. Pot avea erori, iar revenirea la o versiune lansată necesită reinstalare. Exportă mai întâi o copie de rezervă.",
-  "Running preview build {version}": "Rulează versiunea de previzualizare {version}"
+  "Running preview build {version}": "Rulează versiunea de previzualizare {version}",
+  "If access is on in the list but this stays open, macOS may still list an older Yogurt.": "Dacă accesul este activat în listă, dar aceasta rămâne deschisă, macOS poate încă afișa o versiune mai veche de Yogurt.",
+  "Reset Yogurt's permission": "Resetează permisiunea Yogurt",
+  "Couldn't reset it. In the list, select Yogurt, click −, then click + and add Yogurt from Applications, and turn it on.": "Nu s-a putut reseta. În listă, selectează Yogurt, dă clic pe −, apoi dă clic pe + și adaugă Yogurt din Aplicații, și activează-l.",
+  "Or in Terminal:": "Sau în Terminal:",
+  "Yogurt is now signed by its developer, so macOS needs your permission again for Accessibility, the microphone and screen recording.": "Yogurt este acum semnat de dezvoltatorul său, așa că macOS are din nou nevoie de permisiunea ta pentru Accesibilitate, microfon și înregistrarea ecranului."
 }

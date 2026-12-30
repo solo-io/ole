@@ -1032,5 +1032,10 @@
   "During the call": "通話中",
   "Get preview builds": "プレビュー版を受け取る",
   "Preview builds are for testing. They may have bugs, and going back to a released version needs a reinstall. Export a backup first.": "プレビュー版はテスト用です。不具合がある場合があり、リリース版に戻すには再インストールが必要です。先にバックアップを書き出してください。",
-  "Running preview build {version}": "プレビュー版 {version} を実行中"
+  "Running preview build {version}": "プレビュー版 {version} を実行中",
+  "If access is on in the list but this stays open, macOS may still list an older Yogurt.": "一覧でアクセスがオンなのにこの表示が閉じない場合は、macOSが古いYogurtを表示している可能性があります。",
+  "Reset Yogurt's permission": "Yogurtの許可をリセット",
+  "Couldn't reset it. In the list, select Yogurt, click −, then click + and add Yogurt from Applications, and turn it on.": "リセットできませんでした。一覧でYogurtを選んで「−」をクリックし、「+」をクリックして「アプリケーション」からYogurtを追加し、オンにしてください。",
+  "Or in Terminal:": "またはターミナルで：",
+  "Yogurt is now signed by its developer, so macOS needs your permission again for Accessibility, the microphone and screen recording.": "Yogurtは開発元による署名に変わったため、アクセシビリティ、マイク、画面収録の許可をmacOSで改めて行う必要があります。"
 }

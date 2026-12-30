@@ -1065,5 +1065,10 @@
   "During the call": "Arama sırasında",
   "Get preview builds": "Önizleme sürümlerini al",
   "Preview builds are for testing. They may have bugs, and going back to a released version needs a reinstall. Export a backup first.": "Önizleme sürümleri test içindir. Hata içerebilirler ve yayımlanmış bir sürüme dönmek için yeniden yükleme gerekir. Önce bir yedek dışa aktarın.",
-  "Running preview build {version}": "Önizleme sürümü {version} çalışıyor"
+  "Running preview build {version}": "Önizleme sürümü {version} çalışıyor",
+  "If access is on in the list but this stays open, macOS may still list an older Yogurt.": "Listede erişim açık olduğu hâlde bu açık kalıyorsa macOS hâlâ Yogurt'un eski bir sürümünü gösteriyor olabilir.",
+  "Reset Yogurt's permission": "Yogurt iznini sıfırla",
+  "Couldn't reset it. In the list, select Yogurt, click −, then click + and add Yogurt from Applications, and turn it on.": "Sıfırlanamadı. Listede Yogurt'u seçin, −'ye tıklayın, ardından +'ya tıklayıp Uygulamalar'dan Yogurt'u ekleyin ve açın.",
+  "Or in Terminal:": "Ya da Terminal'de:",
+  "Yogurt is now signed by its developer, so macOS needs your permission again for Accessibility, the microphone and screen recording.": "Yogurt artık geliştiricisi tarafından imzalanıyor, bu yüzden macOS'in Erişilebilirlik, mikrofon ve ekran kaydı için yeniden iznine ihtiyacı var."
 }

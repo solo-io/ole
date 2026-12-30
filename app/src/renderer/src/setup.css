@@ -151,6 +151,9 @@
 @media (prefers-reduced-motion:reduce) { .ob-guide-help::details-content,.ob-guide-help[open]::details-content { transition:opacity var(--dur-micro) var(--ease-out),content-visibility var(--dur-micro) allow-discrete; } .ob-guide-help summary::after { transition:none; } }
 .ob-guide-help summary:focus-visible { outline:2px solid var(--focus);outline-offset:3px;border-radius:2px; }
 .ob-guide-help-content { display:grid;justify-items:start;gap:12px;padding-top:12px; }
+/* Ole: the reset for a grant macOS keeps for an older copy (ole/staleGrant.tsx) */
+.ob-stale-grant,.ob-stale-grant [role=alert] { display:grid;justify-items:start;gap:8px; }
+.ob-stale-command { padding:1px 5px;border-radius:4px;background:var(--control);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:var(--ink);user-select:all;overflow-wrap:anywhere; }
 .ob-note:has(>.ob-guide-help) { gap:12px; }
 .ob-guide-note { font-size:12px;line-height:18px;color:var(--danger); }
 
@@ -164,6 +167,7 @@
 .finish-setup-header h2 { font-size:13px;line-height:18px;font-weight:600;color:var(--ink); }
 .finish-setup-controls { display:flex;align-items:center;gap:4px; }
 .finish-setup ul { display:grid;gap:10px;padding:12px; }
+.finish-setup-notice { margin:12px 12px 0;padding:8px 10px;border-radius:6px;background:var(--accent-soft);font-size:12px;line-height:17px;color:var(--ink); }
 .finish-setup-item { display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;min-height:44px; }
 .finish-setup-copy { min-width:0;font-size:12px;line-height:18px;font-weight:500; }
 .finish-setup-detail { font-size:12px;line-height:18px;font-weight:400;color:var(--muted);white-space:nowrap; }
@@ -372,7 +376,7 @@
 .ob-settings-row+.ob-settings-row { border-top:1px solid var(--line); }
 .ob-settings-app { flex:1; }
 .ob-app-icon { display:grid;place-items:center;flex:none;width:18px;height:18px;border-radius:5px;background:var(--control); }
-.ob-app-yogurt { background:var(--primary); }
+.ob-app-ole { overflow:hidden;background:none; }
 .ob-app-name { flex:1;max-width:64px;height:6px;margin-inline-end:auto;border-radius:3px;background:var(--control); }
 .ob-settings-yogurt { animation:ob-row 3.6s ease infinite; }
 .ob-settings-tools { display:flex;align-items:center;height:24px;padding-inline:7px;border-top:1px solid var(--line);color:var(--muted); }

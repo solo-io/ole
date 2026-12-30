@@ -1065,5 +1065,10 @@
   "During the call": "Hívás közben",
   "Get preview builds": "Előzetes verziók fogadása",
   "Preview builds are for testing. They may have bugs, and going back to a released version needs a reinstall. Export a backup first.": "Az előzetes verziók tesztelésre valók. Hibásak lehetnek, és egy kiadott verzióra csak újratelepítéssel lehet visszatérni. Előbb exportálj egy biztonsági mentést.",
-  "Running preview build {version}": "Előzetes verzió fut: {version}"
+  "Running preview build {version}": "Előzetes verzió fut: {version}",
+  "If access is on in the list but this stays open, macOS may still list an older Yogurt.": "Ha a hozzáférés a listában be van kapcsolva, de ez nyitva marad, lehet, hogy a macOS még a Yogurt egy régebbi példányát mutatja.",
+  "Reset Yogurt's permission": "A Yogurt engedélyének visszaállítása",
+  "Couldn't reset it. In the list, select Yogurt, click −, then click + and add Yogurt from Applications, and turn it on.": "A visszaállítás nem sikerült. A listában jelöld ki a Yogurt alkalmazást, kattints a − gombra, majd a + gombra, add hozzá a Yogurt alkalmazást az Alkalmazások mappából, és kapcsold be.",
+  "Or in Terminal:": "Vagy a Terminálban:",
+  "Yogurt is now signed by its developer, so macOS needs your permission again for Accessibility, the microphone and screen recording.": "A Yogurt alkalmazást mostantól a fejlesztője írja alá, ezért a macOS-nek újra szüksége van az engedélyedre a kisegítő lehetőségekhez, a mikrofonhoz és a képernyőfelvételhez."
 }

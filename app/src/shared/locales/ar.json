@@ -1144,5 +1144,10 @@
   "During the call": "أثناء المكالمة",
   "Get preview builds": "الحصول على الإصدارات التجريبية",
   "Preview builds are for testing. They may have bugs, and going back to a released version needs a reinstall. Export a backup first.": "الإصدارات التجريبية مخصّصة للاختبار. قد تحتوي على أخطاء، والعودة إلى إصدار منشور تتطلّب إعادة التثبيت. صدِّر نسخة احتياطية أولًا.",
-  "Running preview build {version}": "يعمل الإصدار التجريبي {version}"
+  "Running preview build {version}": "يعمل الإصدار التجريبي {version}",
+  "If access is on in the list but this stays open, macOS may still list an older Yogurt.": "إذا كان الوصول مفعّلًا في القائمة لكن هذه النافذة تبقى مفتوحة، فقد يكون macOS ما زال يعرض نسخة أقدم من Yogurt.",
+  "Reset Yogurt's permission": "إعادة تعيين إذن Yogurt",
+  "Couldn't reset it. In the list, select Yogurt, click −, then click + and add Yogurt from Applications, and turn it on.": "تعذّرت إعادة التعيين. في القائمة، حدّد Yogurt وانقر على −، ثم انقر على + وأضف Yogurt من «التطبيقات»، وفعّله.",
+  "Or in Terminal:": "أو في «الطرفية»:",
+  "Yogurt is now signed by its developer, so macOS needs your permission again for Accessibility, the microphone and screen recording.": "أصبح Yogurt موقّعًا من مطوّره، لذا يحتاج macOS إلى إذنك مرة أخرى لتسهيلات الاستخدام والميكروفون وتسجيل الشاشة."
 }

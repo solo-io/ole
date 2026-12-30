@@ -1032,5 +1032,10 @@
   "During the call": "Semasa panggilan",
   "Get preview builds": "Dapatkan binaan pratonton",
   "Preview builds are for testing. They may have bugs, and going back to a released version needs a reinstall. Export a backup first.": "Binaan pratonton adalah untuk ujian. Ia mungkin mempunyai pepijat, dan kembali ke versi yang dikeluarkan memerlukan pemasangan semula. Eksport sandaran dahulu.",
-  "Running preview build {version}": "Menjalankan binaan pratonton {version}"
+  "Running preview build {version}": "Menjalankan binaan pratonton {version}",
+  "If access is on in the list but this stays open, macOS may still list an older Yogurt.": "Jika akses dihidupkan dalam senarai tetapi ini kekal terbuka, macOS mungkin masih menyenaraikan Yogurt versi lama.",
+  "Reset Yogurt's permission": "Tetapkan semula kebenaran Yogurt",
+  "Couldn't reset it. In the list, select Yogurt, click −, then click + and add Yogurt from Applications, and turn it on.": "Tidak dapat menetapkan semula. Dalam senarai, pilih Yogurt, klik −, kemudian klik + dan tambah Yogurt daripada Aplikasi, dan hidupkannya.",
+  "Or in Terminal:": "Atau dalam Terminal:",
+  "Yogurt is now signed by its developer, so macOS needs your permission again for Accessibility, the microphone and screen recording.": "Yogurt kini ditandatangani oleh pembangunnya, jadi macOS memerlukan kebenaran anda sekali lagi untuk Kebolehcapaian, mikrofon dan rakaman skrin."
 }

@@ -4,6 +4,7 @@ import { OleCalendarStep } from '../ole/OleCalendarStep'
 import { oleProgress, oleScreenOrder, type OnboardingStage } from '../ole/oleOnboarding'
 import { reportUsageStep, usageStepOf, useUsageSteps } from '../ole/oleUsageSteps'
 import { UsageOptIn } from '../ole/OleUsageStats'
+import { StaleGrantHelp, resetOffered, useStaleAfter } from '../ole/staleGrant'
 import { LoaderCircle } from '../components/Icons'
 import type { OnboardingPlan, OnboardingStep, PermissionKind, SetupState } from '../../../shared/types'
 import { screensOf, type OnboardingScreen } from '../../../shared/onboarding'
@@ -242,7 +243,7 @@ function OleCalendarScreen({ screen, state, progress, onNext }: { screen: Onboar
   const away = flow.phase === 'away'
   return <OleCalendarStep api={window.yogurt.ole} onNext={onNext}
     art={away ? <SettingsArt kind="calendar" /> : <ScreenArt kind="calendar" />}
-    mac={{ phase: flow.phase, on: on || flow.phase === 'back', allow: () => void flow.allow(), openSettings: () => void flow.openSettings(), where: permissionCopy('calendar').where, guide: <GuideNote kind="calendar" /> }}
+    mac={{ phase: flow.phase, on: on || flow.phase === 'back', allow: () => void flow.allow(), openSettings: () => void flow.openSettings(), where: permissionCopy('calendar').where, guide: <GuideNote kind="calendar" onReask={flow.reask} /> }}
     Layout={(p) => <Layout {...p} progress={progress} state={state} />} />
 }
 
@@ -273,7 +274,7 @@ function Ask({ screen, step, leaving, state, progress, onOn, onLater }: {
   useFocus(primary, [kind, flow.phase])
   const denied = flow.status === 'denied'
   const label = back ? t('Continue') : away || denied ? t('Open System Settings') : t('Allow')
-  const note = away ? <GuideNote kind={kind} />
+  const note = away ? <GuideNote kind={kind} onReask={flow.reask} />
     : flow.phase === 'failed' ? <p data-testid="step-access-status" role="status" className="ob-note">{t("Couldn't check access. Try again.")}</p>
       : flow.phase === 'idle' && denied ? <p data-testid="step-access-status" role="status" className="ob-note">{t('This was turned off before, so only System Settings can turn it on. Yogurt shows you where.')}</p>
         : null
@@ -297,14 +298,20 @@ function Ask({ screen, step, leaving, state, progress, onOn, onLater }: {
 }
 
 /** Under the buttons while System Settings is open: that Yogurt notices by itself, what to do if it isn't listed, and a reopen for the ones that need it */
-function GuideNote({ kind }: { kind: PermissionKind }) {
+function GuideNote({ kind, onReask }: { kind: PermissionKind; /** Ole: ask again after "Reset Ole's permission" (ole/staleGrant.tsx) */ onReask?(): void | Promise<void> }) {
   const [failed, setFailed] = useState(false)
+  // Ole: still waiting after a while: "Still not working?" opens by itself, with the reset first
+  const reset = !!onReask && resetOffered(kind)
+  const [helpOpen, setHelpOpen] = useState(false)
+  const stale = useStaleAfter(reset)
+  useEffect(() => { if (stale) setHelpOpen(true) }, [stale])
   return (
     <div data-testid="settings-guide" className="ob-note">
       <p data-testid="settings-guide-waiting" role="status" className="ob-note-line">{t('Access is checked automatically.')}</p>
-      <details key={kind} className="ob-guide-help">
+      <details key={kind} className="ob-guide-help" data-testid="settings-guide-help" open={helpOpen} onToggle={(e) => setHelpOpen(e.currentTarget.open)}>
         <summary>{t('Still not working?')}</summary>
         <div className="ob-guide-help-content">
+        {reset && onReask && <StaleGrantHelp kind={kind} reask={onReask} />}
         {(kind === 'accessibility' || kind === 'systemAudio') && <p>{t('Not in the list? Click +, then choose Yogurt in Applications.')}</p>}
         <p>{t('If you turned access on and this stays open, restart Yogurt.')}</p>
         <button data-testid="settings-guide-relaunch" className="workspace-button no-drag" onClick={() => {

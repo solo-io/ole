@@ -377,6 +377,8 @@ const api: YogurtApi = {
     setUsage: (on) => ipcRenderer.invoke('ole:usage:set', on),
     usageAsked: () => ipcRenderer.invoke('ole:usage:asked'),
     usageStep: (step, outcome) => ipcRenderer.invoke('ole:usage:step', step, outcome),
+    resetPermission: (kind) => ipcRenderer.invoke('ole:permissions:reset', kind),
+    signerNotice: () => ipcRenderer.invoke('ole:permissions:signer-notice'),
   },
   preCall: {
     state: () => ipcRenderer.invoke('pre-call:state'),

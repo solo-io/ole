@@ -1135,5 +1135,10 @@
   "During the call": "Podczas rozmowy",
   "Get preview builds": "Pobieraj wersje testowe",
   "Preview builds are for testing. They may have bugs, and going back to a released version needs a reinstall. Export a backup first.": "Wersje testowe służą do testowania. Mogą zawierać błędy, a powrót do wydanej wersji wymaga ponownej instalacji. Najpierw wyeksportuj kopię zapasową.",
-  "Running preview build {version}": "Działa wersja testowa {version}"
+  "Running preview build {version}": "Działa wersja testowa {version}",
+  "If access is on in the list but this stays open, macOS may still list an older Yogurt.": "Jeśli dostęp jest włączony na liście, a to okno nadal jest otwarte, macOS może wciąż pokazywać starszą wersję Yogurt.",
+  "Reset Yogurt's permission": "Zresetuj uprawnienie Yogurt",
+  "Couldn't reset it. In the list, select Yogurt, click −, then click + and add Yogurt from Applications, and turn it on.": "Nie udało się zresetować. Na liście zaznacz Yogurt, kliknij −, potem kliknij + i dodaj Yogurt z folderu Aplikacje, a następnie go włącz.",
+  "Or in Terminal:": "Lub w Terminalu:",
+  "Yogurt is now signed by its developer, so macOS needs your permission again for Accessibility, the microphone and screen recording.": "Yogurt jest teraz podpisany przez swojego twórcę, więc macOS ponownie potrzebuje Twojej zgody na dostępność, mikrofon i nagrywanie ekranu."
 }

@@ -1032,5 +1032,10 @@
   "During the call": "Trong cuộc gọi",
   "Get preview builds": "Nhận bản xem trước",
   "Preview builds are for testing. They may have bugs, and going back to a released version needs a reinstall. Export a backup first.": "Bản xem trước dùng để thử nghiệm. Có thể có lỗi, và muốn quay lại phiên bản đã phát hành thì phải cài đặt lại. Hãy xuất bản sao lưu trước.",
-  "Running preview build {version}": "Đang chạy bản xem trước {version}"
+  "Running preview build {version}": "Đang chạy bản xem trước {version}",
+  "If access is on in the list but this stays open, macOS may still list an older Yogurt.": "Nếu quyền truy cập đã bật trong danh sách nhưng cửa sổ này vẫn mở, có thể macOS vẫn đang liệt kê một bản Yogurt cũ.",
+  "Reset Yogurt's permission": "Đặt lại quyền của Yogurt",
+  "Couldn't reset it. In the list, select Yogurt, click −, then click + and add Yogurt from Applications, and turn it on.": "Không đặt lại được. Trong danh sách, chọn Yogurt, bấm −, rồi bấm + và thêm Yogurt từ Ứng dụng, sau đó bật lên.",
+  "Or in Terminal:": "Hoặc trong Terminal:",
+  "Yogurt is now signed by its developer, so macOS needs your permission again for Accessibility, the microphone and screen recording.": "Yogurt giờ được nhà phát triển ký, nên macOS cần bạn cấp quyền lại cho Trợ năng, micrô và ghi màn hình."
 }

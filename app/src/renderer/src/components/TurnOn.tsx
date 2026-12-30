@@ -23,7 +23,7 @@ export function TurnOn({ kind, status, onOn, recording = false, className = 'wor
       </button>
       {flow.phase === 'away' && (
         <Modal testId="permission-guide" title={t('Turn it on in System Settings')} description={t('System Settings is open at {pane}.', { pane: c.pane })} onCancel={flow.stop}>
-          <div className="modal-guide"><SettingsGuide kind={kind} canRelaunch={!recording} onOpenAgain={() => void flow.openSettings()} /></div>
+          <div className="modal-guide"><SettingsGuide kind={kind} canRelaunch={!recording} onOpenAgain={() => void flow.openSettings()} onReask={flow.reask} /></div>
           <div className="modal-actions">
             <ModalClose data-testid="permission-guide-close" data-dialog-cancel className="workspace-button">{t('Close')}</ModalClose>
           </div>

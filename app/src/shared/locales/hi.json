@@ -1074,5 +1074,10 @@
   "During the call": "कॉल के दौरान",
   "Get preview builds": "प्रीव्यू बिल्ड पाएं",
   "Preview builds are for testing. They may have bugs, and going back to a released version needs a reinstall. Export a backup first.": "प्रीव्यू बिल्ड परीक्षण के लिए हैं। इनमें बग हो सकते हैं, और जारी किए गए संस्करण पर लौटने के लिए फिर से इंस्टॉल करना पड़ता है। पहले बैकअप एक्सपोर्ट करें।",
-  "Running preview build {version}": "प्रीव्यू बिल्ड {version} चल रहा है"
+  "Running preview build {version}": "प्रीव्यू बिल्ड {version} चल रहा है",
+  "If access is on in the list but this stays open, macOS may still list an older Yogurt.": "अगर सूची में ऐक्सेस चालू है पर यह खुला ही रहता है, तो macOS शायद अब भी Yogurt का पुराना संस्करण दिखा रहा है।",
+  "Reset Yogurt's permission": "Yogurt की अनुमति रीसेट करें",
+  "Couldn't reset it. In the list, select Yogurt, click −, then click + and add Yogurt from Applications, and turn it on.": "रीसेट नहीं हो सका। सूची में Yogurt चुनें, − पर क्लिक करें, फिर + पर क्लिक करके Applications से Yogurt जोड़ें, और उसे चालू करें।",
+  "Or in Terminal:": "या Terminal में:",
+  "Yogurt is now signed by its developer, so macOS needs your permission again for Accessibility, the microphone and screen recording.": "Yogurt अब अपने डेवलपर द्वारा साइन किया गया है, इसलिए macOS को ऐक्सेसिबिलिटी, माइक्रोफ़ोन और स्क्रीन रिकॉर्डिंग के लिए फिर से आपकी अनुमति चाहिए।"
 }

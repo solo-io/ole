@@ -1092,5 +1092,10 @@
   "During the call": "Κατά την κλήση",
   "Get preview builds": "Λήψη δοκιμαστικών εκδόσεων",
   "Preview builds are for testing. They may have bugs, and going back to a released version needs a reinstall. Export a backup first.": "Οι δοκιμαστικές εκδόσεις είναι για δοκιμή. Μπορεί να έχουν σφάλματα και η επιστροφή σε κυκλοφορημένη έκδοση απαιτεί επανεγκατάσταση. Εξαγάγετε πρώτα ένα αντίγραφο ασφαλείας.",
-  "Running preview build {version}": "Εκτελείται η δοκιμαστική έκδοση {version}"
+  "Running preview build {version}": "Εκτελείται η δοκιμαστική έκδοση {version}",
+  "If access is on in the list but this stays open, macOS may still list an older Yogurt.": "Αν η πρόσβαση είναι ενεργή στη λίστα αλλά αυτό μένει ανοιχτό, το macOS ίσως εμφανίζει ακόμη ένα παλαιότερο Yogurt.",
+  "Reset Yogurt's permission": "Επαναφορά άδειας του Yogurt",
+  "Couldn't reset it. In the list, select Yogurt, click −, then click + and add Yogurt from Applications, and turn it on.": "Η επαναφορά δεν έγινε. Στη λίστα, επιλέξτε το Yogurt, κάντε κλικ στο −, μετά κλικ στο + και προσθέστε το Yogurt από τις Εφαρμογές, και ενεργοποιήστε το.",
+  "Or in Terminal:": "Ή στο Τερματικό:",
+  "Yogurt is now signed by its developer, so macOS needs your permission again for Accessibility, the microphone and screen recording.": "Το Yogurt υπογράφεται πλέον από τον προγραμματιστή του, οπότε το macOS χρειάζεται ξανά την άδειά σας για την Προσβασιμότητα, το μικρόφωνο και την εγγραφή οθόνης."
 }

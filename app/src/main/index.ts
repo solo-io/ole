@@ -56,6 +56,8 @@ import { isRemote, modelFor, resolveSection, type SectionId } from './ole/core/s
 import { hookOleProviders, providersOf } from './ole/yogurt/providers'
 import { createOpenAIModel } from './ole/yogurt/openaiModel'
 import { hookOle, testServer } from './ole/yogurt/session'
+import { bundleOf, codesignSigner, hookSignerReset, runSignerCheck, tccReset } from './ole/yogurt/signerReset'
+import { signerOf } from './ole/core/signerChange'
 import { createLibraryAsk } from './ole/yogurt/libraryAsk'
 import { hookChatShortcut } from './ole/yogurt/chatShortcutHook'
 import { attendeeDomains } from './ole/core/meetingSource'
@@ -401,6 +403,15 @@ let refreshCalendarConsumers = () => {}
 /** a call is on (recording or not): the corner never offers Restart then */
 /** fake mode: the System Settings panes the permission steps and Settings would have opened */
 const systemSettings: string[] = []
+/** fake mode: the TCC services "reset" (OLE_FAKE_TCC=fail: tccutil refuses); a reset permission reads as not asked */
+const fakeTccResets: string[] = []
+const fakeTccReset = (service: string): boolean => {
+  if (process.env.OLE_FAKE_TCC === 'fail') return false
+  fakeTccResets.push(service)
+  const kind = ({ Microphone: 'mic', AudioCapture: 'systemAudio', Accessibility: 'accessibility' } as const)[service as 'Microphone']
+  if (kind) fakeAccess[kind] = 'unknown'
+  return true
+}
 /** fake mode: how many times Yogurt would have quit and opened again for a permission */
 let relaunched = 0
 /** fake mode: how many times Yogurt would have restarted to install a new version */
@@ -749,7 +760,7 @@ function startDetection(refreshCalendarLinks: () => void, mics: ReturnType<typeo
       signals: async (r) => { signals.override(r); await watcher.tick() },
       advance: () => watcher.tick(),
       widget: () => widget.snapshot(),
-      main: () => ({ presented, visible: !!win?.isVisible(), route, settingsOpened, systemSettings, mediaCalls, relaunched, updateRestarts }),
+      main: () => ({ presented, visible: !!win?.isVisible(), route, settingsOpened, systemSettings, mediaCalls, relaunched, updateRestarts, tccResets: fakeTccResets }),
       go: (r) => goTo(r),
       warn: (code) => tell({ t: 'warn', code: code as WarnCode }),
       // a long finished meeting: n lines half a second apart, voices taking turns, with quiet low-rate audio to play
@@ -801,6 +812,18 @@ app.whenReady().then(() => {
       console.info('APP', `desktop file: ${ensureDesktopEntry({ dataHome, dataDirs, icon: linuxWindowIcon(), appImage: process.env.APPIMAGE, execPath: process.execPath })}`)
     } catch (e) { console.warn('APP', 'desktop file not written', e) }
   }
+  // Ole: macOS keeps permissions with the app's signer. After the change to the Developer ID, clear Ole's own entries
+  // once, before anything asks for one (ole/yogurt/signerReset.ts). Fake mode plays a signer from OLE_FAKE_SIGNER.
+  const signerFile = join(userDataDir(), 'settings.json')
+  const tccOn = platform === 'darwin' && (isFake() || app.isPackaged)
+  const resetService = (service: string) => (isFake() ? fakeTccReset(service) : tccReset(service, APP_ID))
+  if (tccOn && (!isFake() || process.env.OLE_FAKE_SIGNER)) {
+    const bundle = bundleOf(app.getPath('exe'))
+    runSignerCheck({ file: signerFile, version: app.getVersion(), profileInUse: existsSync(signerFile) || existsSync(join(userDataDir(), 'yogurt.db')),
+      readSigner: () => (isFake() ? signerOf(`TeamIdentifier=${process.env.OLE_FAKE_SIGNER}`) : bundle ? codesignSigner(bundle) : undefined),
+      reset: resetService, log: (m) => console.info('APP', m) })
+  }
+  hookSignerReset({ file: signerFile, reset: resetService, enabled: tccOn, log: (m) => console.info('APP', `permissions: ${m}`) })
   const askOnboarding = !isFake() || !!process.env.YOGURT_FAKE_PERMISSIONS
   if (askOnboarding) beginReminderOnboarding(join(userDataDir(), 'settings.json'))
   const settings = loadSettings(join(userDataDir(), 'settings.json'))

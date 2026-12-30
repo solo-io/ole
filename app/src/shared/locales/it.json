@@ -1110,5 +1110,10 @@
   "During the call": "Durante la chiamata",
   "Get preview builds": "Ricevi le versioni di anteprima",
   "Preview builds are for testing. They may have bugs, and going back to a released version needs a reinstall. Export a backup first.": "Le versioni di anteprima servono per i test. Possono contenere bug e tornare a una versione pubblicata richiede una reinstallazione. Esporta prima un backup.",
-  "Running preview build {version}": "Versione di anteprima {version} in uso"
+  "Running preview build {version}": "Versione di anteprima {version} in uso",
+  "If access is on in the list but this stays open, macOS may still list an older Yogurt.": "Se l’accesso è attivo nell’elenco ma questa finestra resta aperta, macOS potrebbe mostrare ancora una versione precedente di Yogurt.",
+  "Reset Yogurt's permission": "Reimposta il permesso di Yogurt",
+  "Couldn't reset it. In the list, select Yogurt, click −, then click + and add Yogurt from Applications, and turn it on.": "Impossibile reimpostarlo. Nell’elenco seleziona Yogurt, fai clic su −, poi su + e aggiungi Yogurt da Applicazioni, e attivalo.",
+  "Or in Terminal:": "Oppure nel Terminale:",
+  "Yogurt is now signed by its developer, so macOS needs your permission again for Accessibility, the microphone and screen recording.": "Yogurt ora è firmato dal suo sviluppatore, quindi macOS ha di nuovo bisogno del tuo permesso per Accessibilità, microfono e registrazione dello schermo."
 }

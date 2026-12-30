@@ -9,6 +9,7 @@ import { t } from '../../../shared/i18n'
 import { missing } from '../../../shared/onboarding'
 import { supportedKinds } from '../../../shared/platform'
 import { toasts } from './TrashToast'
+import { SignerNotice } from '../ole/staleGrant'
 
 /**
  * The sidebar's "Finish setup": what was put off in the first run, the ones recording needs first, each with its own
@@ -78,6 +79,15 @@ export function FinishSetup({ onOpenChange }: { onOpenChange?: (open: boolean) =
     window.addEventListener('yogurt:finish-setup', show)
     return () => window.removeEventListener('yogurt:finish-setup', show)
   }, [])
+  // Ole: after a signer change cleared the Mac's permissions at start, say why once and open the checklist (ole/staleGrant.tsx)
+  const [signerNotice, setSignerNotice] = useState(false)
+  useEffect(() => {
+    void window.yogurt.ole?.signerNotice?.().then((on) => {
+      if (!on) return
+      setSignerNotice(true)
+      window.dispatchEvent(new Event('yogurt:finish-setup'))
+    }, () => {})
+  }, [])
   useLayoutEffect(() => {
     const el = panel.current
     if (!open || !el) return
@@ -132,6 +142,7 @@ export function FinishSetup({ onOpenChange }: { onOpenChange?: (open: boolean) =
           </button>
         </div>
       </div>
+      {signerNotice && <SignerNotice />}
       <ul>
         {items.map((m) => {
           const c = permissionCopy(m.kind)

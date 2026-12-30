@@ -671,6 +671,10 @@ export type OleApi = import('../renderer/src/ole/OleSettings').OleSettingsApi & 
   answers(meetingId: string): Promise<import('../main/ole/core/types').OleAnswer[]>
   /** writes a saved call as a replay fixture where the person picks (#70); anonymize unless it is false */
   exportReplay(meetingId: string, o: { anonymize: boolean }): Promise<OleExportResult>
+  /** "Reset Ole's permission": clears this permission's macOS entry for Ole (tccutil reset); false when it couldn't */
+  resetPermission(kind: PermissionKind): Promise<boolean>
+  /** true once after a signer change cleared Ole's macOS permissions at start (ole/core/signerChange.ts) */
+  signerNotice(): Promise<boolean>
 }
 
 /** how an Export for replay went (#70); defined in Ole's core */
